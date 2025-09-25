@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: Ubuntu, system-ui, sans-serif;
+}
+
+$corPrincipal: rgb(0, 174, 255);
+$corSecundaria: rgb(75, 73, 73);
+$corClara: aliceblue;
+$tamanhoFonte: 18px;
+
+%selector {
+  text-decoration: none;
+  font-size: $tamanhoFonte;
+  color: $corClara;
+  padding: 10px 20px;
+  transition: 0.3s;
+}
+
+%btn-style {
+  padding: 12px 24px;
+  font-size: $tamanhoFonte;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+@mixin card-estilizado($raio, $sombra, $cor) {
+  border-radius: $raio;
+  box-shadow: 0px 4px 6px $sombra;
+  background-color: $cor;
+}
+
+body {
+  background-color: rgb(184, 184, 184);
+}
+
+.menu {
+  background-color: $corPrincipal;
+  padding: 15px;
+
+  nav {
+    ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+
+      li {
+        margin: 0 10px;
+
+        a {
+          @extend %selector;
+
+          &:hover {
+            color: $corSecundaria;
+            border-bottom: 2px solid $corSecundaria;
+          }
+        }
+      }
+    }
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn {
+  @extend %btn-style;
+  @include card-estilizado(8px, rgba(0,0,0,0.3), $corSecundaria);
+  color: $corClara;
+
+  &:hover {
+    background-color: darken($corSecundaria, 10%);
+  }
+}
